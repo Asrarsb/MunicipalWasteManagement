@@ -1,0 +1,69 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<div class="container">
+
+<h2>Add Area</h2>
+
+<form method="POST">
+
+<div class="mb-3">
+
+<label>Area Name</label>
+
+<input
+type="text"
+name="area_name"
+class="form-control"
+required>
+
+</div>
+
+<div class="mb-3">
+
+<label>Ward Number</label>
+
+<input
+type="text"
+name="ward_no"
+class="form-control"
+required>
+
+</div>
+
+<div class="mb-3">
+
+<label>Population</label>
+
+<input
+type="number"
+name="population"
+class="form-control"
+required>
+
+</div>
+
+<div class="mb-3">
+
+<label>No of Bins</label>
+
+<input
+type="number"
+name="no_of_bins"
+class="form-control"
+required>
+
+</div>
+
+<button class="btn btn-success">
+
+Save Area
+
+</button>
+
+</form>
+
+</div>
+
+{% endblock %}

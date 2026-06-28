@@ -1,0 +1,117 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<h2 class="mb-4">Dashboard</h2>
+
+<div class="row">
+
+<div class="col-md-3">
+
+<div class="card bg-primary text-white shadow">
+
+<div class="card-body">
+
+<h5>Total Bins</h5>
+
+<h2>{{ total_bins }}</h2>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card bg-danger text-white shadow">
+
+<div class="card-body">
+
+<h5>Full Bins</h5>
+
+<h2>{{ full_bins }}</h2>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card bg-warning shadow">
+
+<div class="card-body">
+
+<h5>Vehicles</h5>
+
+<h2>{{ vehicles }}</h2>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card bg-success text-white shadow">
+
+<div class="card-body">
+
+<h5>Areas</h5>
+
+<h2>{{ areas }}</h2>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="card mt-5 shadow">
+
+<div class="card-header">
+
+Waste Collection Statistics
+
+</div>
+
+<div class="card-body">
+
+<canvas id="wasteChart"></canvas>
+
+</div>
+
+</div>
+
+<script>
+
+const ctx = document.getElementById('wasteChart');
+
+new Chart(ctx, {
+
+type: 'bar',
+
+data: {
+
+labels: ['Organic', 'Plastic', 'Paper', 'Metal'],
+
+datasets: [{
+
+label: 'Collected Waste (Kg)',
+
+data: [600, 350, 250, 180]
+
+}]
+
+}
+
+});
+
+</script>
+
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<div class="container">
+
+<h2>Add Vehicle</h2>
+
+<form method="POST">
+
+<input
+class="form-control mb-2"
+name="vehicle_number"
+placeholder="Vehicle Number"
+required>
+
+<input
+class="form-control mb-2"
+name="driver_name"
+placeholder="Driver Name"
+required>
+
+<input
+class="form-control mb-2"
+name="capacity"
+placeholder="Capacity"
+required>
+
+<select
+class="form-control mb-2"
+name="fuel_type">
+
+<option>Diesel</option>
+
+<option>Electric</option>
+
+<option>CNG</option>
+
+</select>
+
+<select
+class="form-control mb-3"
+name="status">
+
+<option>Available</option>
+
+<option>On Route</option>
+
+<option>Maintenance</option>
+
+</select>
+
+<button class="btn btn-success">
+
+Save Vehicle
+
+</button>
+
+</form>
+
+</div>
+
+{% endblock %}

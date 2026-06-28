@@ -1,0 +1,73 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<div class="container">
+
+    <h2>Add Collection Schedule</h2>
+
+    <form method="POST">
+
+        <!-- Area Dropdown -->
+        <label class="form-label">Select Area</label>
+        <select class="form-control mb-3" name="area" required>
+
+            {% for area in areas %}
+
+            <option value="{{ area.area_name }}">
+                {{ area.area_name }}
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+        <!-- Vehicle Dropdown -->
+        <label class="form-label">Select Vehicle</label>
+        <select class="form-control mb-3" name="vehicle" required>
+
+            {% for vehicle in vehicles %}
+
+            <option value="{{ vehicle.vehicle_number }}">
+                {{ vehicle.vehicle_number }}
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+        <!-- Date -->
+        <label class="form-label">Collection Date</label>
+        <input
+            class="form-control mb-3"
+            type="date"
+            name="collection_date"
+            required>
+
+        <!-- Time -->
+        <label class="form-label">Collection Time</label>
+        <input
+            class="form-control mb-3"
+            type="time"
+            name="collection_time"
+            required>
+
+        <!-- Status -->
+        <label class="form-label">Status</label>
+        <select class="form-control mb-3" name="status">
+
+            <option>Pending</option>
+            <option>In Progress</option>
+            <option>Completed</option>
+
+        </select>
+
+        <button class="btn btn-success">
+            Save Schedule
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

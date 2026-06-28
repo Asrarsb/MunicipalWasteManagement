@@ -1,0 +1,60 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<div class="container">
+
+<h2>Area Management</h2>
+
+<a href="/add-area" class="btn btn-success mb-3">
+Add Area
+</a>
+
+<table class="table table-bordered">
+
+<tr>
+
+<th>ID</th>
+<th>Area</th>
+<th>Ward</th>
+<th>Population</th>
+<th>Bins</th>
+<th>Action</th>
+
+</tr>
+
+{% for a in areas %}
+
+<tr>
+
+<td>{{a.id}}</td>
+
+<td>{{a.area_name}}</td>
+
+<td>{{a.ward_no}}</td>
+
+<td>{{a.population}}</td>
+
+<td>{{a.no_of_bins}}</td>
+
+<td>
+
+<a
+href="/delete-area/{{a.id}}"
+class="btn btn-danger btn-sm">
+
+Delete
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+{% endblock %}

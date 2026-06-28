@@ -1,0 +1,57 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<div class="container">
+
+<h2>Vehicle Management</h2>
+
+<a href="/add-vehicle" class="btn btn-success mb-3">
+Add Vehicle
+</a>
+
+<table class="table table-bordered">
+
+<tr>
+<th>ID</th>
+<th>Vehicle No</th>
+<th>Driver</th>
+<th>Capacity</th>
+<th>Fuel</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+
+{% for v in vehicles %}
+
+<tr>
+
+<td>{{v.id}}</td>
+
+<td>{{v.vehicle_number}}</td>
+
+<td>{{v.driver_name}}</td>
+
+<td>{{v.capacity}}</td>
+
+<td>{{v.fuel_type}}</td>
+
+<td>{{v.status}}</td>
+
+<td>
+
+<a href="/delete-vehicle/{{v.id}}" class="btn btn-danger btn-sm">
+Delete
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+{% endblock %}

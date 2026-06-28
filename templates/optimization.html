@@ -1,0 +1,112 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<div class="container">
+
+<h2>Smart Route Optimization</h2>
+
+<div class="row">
+
+<div class="col-md-6">
+
+<label>Area</label>
+
+<select class="form-control">
+
+{% for a in areas %}
+<option>{{a.area_name}}</option>
+{% endfor %}
+
+</select>
+
+</div>
+
+<div class="col-md-6">
+
+<label>Vehicle</label>
+
+<select class="form-control">
+
+{% for v in vehicles %}
+<option>{{v.vehicle_number}}</option>
+{% endfor %}
+
+</select>
+
+</div>
+
+</div>
+
+<hr>
+
+<div class="alert alert-primary">
+
+<b>Estimated Distance :</b> {{distance}} KM
+
+<br>
+
+<b>Estimated Time :</b> {{time}} Minutes
+
+</div>
+
+<table class="table table-striped">
+
+<thead>
+
+<tr>
+
+<th>Priority</th>
+<th>Bin</th>
+<th>Area</th>
+<th>Status</th>
+<th>Fill %</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for b in bins %}
+
+<tr>
+
+<td>
+
+{% if b.status=="Overflow" %}
+
+<span class="badge bg-danger">1</span>
+
+{% elif b.status=="Full" %}
+
+<span class="badge bg-warning">2</span>
+
+{% elif b.status=="Half Full" %}
+
+<span class="badge bg-info">3</span>
+
+{% else %}
+
+<span class="badge bg-success">4</span>
+
+{% endif %}
+
+</td>
+
+<td>{{b.bin_code}}</td>
+<td>{{b.area}}</td>
+<td>{{b.status}}</td>
+<td>{{b.fill_level}}%</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+{% endblock %}

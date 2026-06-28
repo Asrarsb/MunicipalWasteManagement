@@ -1,0 +1,57 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<div class="container">
+
+<h2>Add Smart Bin</h2>
+
+<form method="POST">
+
+<input class="form-control mb-2" name="bin_code" placeholder="Bin Code">
+
+<input class="form-control mb-2" name="area" placeholder="Area">
+
+<input class="form-control mb-2" name="location" placeholder="Location">
+
+<select class="form-control mb-2" name="waste_type">
+
+<option>Organic</option>
+
+<option>Plastic</option>
+
+<option>Metal</option>
+
+<option>Paper</option>
+
+</select>
+
+<input class="form-control mb-2" name="capacity" placeholder="Capacity">
+
+<input class="form-control mb-2" name="fill_level" placeholder="Fill Level">
+
+<select class="form-control mb-2" name="status">
+
+<option>Available</option>
+
+<option>Half Full</option>
+
+<option>Full</option>
+
+<option>Overflow</option>
+
+</select>
+
+<input class="form-control mb-3" name="last_collected" placeholder="2026-06-27">
+
+<button class="btn btn-success">
+
+Save Bin
+
+</button>
+
+</form>
+
+</div>
+
+{% endblock %}

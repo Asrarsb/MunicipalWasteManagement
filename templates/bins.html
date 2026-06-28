@@ -1,0 +1,105 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<div class="container">
+
+<h2>Waste Bin Management</h2>
+
+<a href="/add-bin" class="btn btn-success mb-3">
+
+Add Bin
+
+</a>
+
+<table class="table table-striped">
+
+<tr>
+
+<th>ID</th>
+
+<th>Bin Code</th>
+
+<th>Area</th>
+
+<th>Location</th>
+
+<th>Waste</th>
+
+<th>Capacity</th>
+
+<th>Fill %</th>
+
+<th>Status</th>
+
+<th>Action</th>
+
+</tr>
+
+{% for b in bins %}
+
+<tr>
+
+<td>{{b.id}}</td>
+
+<td>{{b.bin_code}}</td>
+
+<td>{{b.area}}</td>
+
+<td>{{b.location}}</td>
+
+<td>{{b.waste_type}}</td>
+
+<td>{{b.capacity}}</td>
+
+<td>{{b.fill_level}}</td>
+
+<td>
+
+{% if b.status=="Overflow" %}
+
+<span class="badge bg-danger">
+
+Overflow
+
+</span>
+
+{% elif b.status=="Full" %}
+
+<span class="badge bg-warning">
+
+Full
+
+</span>
+
+{% else %}
+
+<span class="badge bg-success">
+
+Available
+
+</span>
+
+{% endif %}
+
+</td>
+
+<td>
+
+<a href="/delete-bin/{{b.id}}" class="btn btn-danger btn-sm">
+
+Delete
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<div class="container">
+
+<h2>Add Complaint</h2>
+
+<form method="POST">
+
+<input class="form-control mb-3"
+name="citizen_name"
+placeholder="Citizen Name"
+required>
+
+<input class="form-control mb-3"
+name="phone"
+placeholder="Phone Number"
+required>
+
+<label>Area</label>
+
+<select class="form-control mb-3" name="area">
+
+{% for area in areas %}
+
+<option>{{ area.area_name }}</option>
+
+{% endfor %}
+
+</select>
+
+<textarea
+class="form-control mb-3"
+name="complaint"
+placeholder="Complaint Description"
+required></textarea>
+
+<button class="btn btn-success">
+
+Submit Complaint
+
+</button>
+
+</form>
+
+</div>
+
+{% endblock %}
